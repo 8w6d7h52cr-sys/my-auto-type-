@@ -1,0 +1,40 @@
+local scriptCode = [[
+    -- Predefined riddle answers
+    local riddles = {
+        ["What has keys but can't open locks?"] = "Keyboard",
+        ["What runs but never walks?"] = "River",
+        ["I speak without a mouth and hear without ears. What am I?"] = "Echo",
+    }
+
+    -- Get the GUI elements (change paths as needed)
+    local player = game.Players.LocalPlayer
+    local playerGui = player:WaitForChild("PlayerGui")
+    local riddleLabel = playerGui:WaitForChild("RiddleGui"):WaitForChild("RiddleLabel")
+    local answerBox = playerGui:WaitForChild("RiddleGui"):WaitForChild("AnswerBox")
+
+    -- Function to simulate typing the answer
+    local function autoType(answer)
+        answerBox.Text = "" -- Clear previous text
+        for i = 1, #answer do
+            answerBox.Text = answerBox.Text .. answer:sub(i,i)
+            wait(0.1) -- Delay to simulate typing speed
+        end
+        -- Optionally, submit the answer (e.g., pressing Enter)
+        answerBox.FocusLost:Wait() -- Wait for focus to leave if needed
+    end
+
+    -- Listen for changes in the riddle prompt
+    riddleLabel:GetPropertyChangedSignal("Text"):Connect(function()
+        local riddleText = riddleLabel.Text
+        local answer = riddles[riddleText]
+        if answer then
+            autoType(answer)
+        end
+    end)
+
+    -- Initial check in case riddle is already present
+    local initialAnswer = riddles[riddleLabel.Text]
+    if initialAnswer then
+        autoType(initialAnswer)
+    end
+]]
